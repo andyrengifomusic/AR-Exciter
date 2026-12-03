@@ -63,7 +63,8 @@ ARExciterAudioProcessorEditor::ARExciterAudioProcessorEditor (ARExciterAudioProc
 
     // Active / Solo+ / Solo Buttons
     activeButton.setFontSize (11.0f, true);
-    activeButton.setMouseCursor (juce::activeButton.onClick = [this]
+    activeButton.setMouseCursor (juce::MouseCursor::PointingHandCursor);
+    activeButton.onClick = [this]
     {
         toggleBoolParam (ARExciterAudioProcessor::bandParamId (activeBandId - 1, "enabled"));
     };
