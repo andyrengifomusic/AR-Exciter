@@ -45,12 +45,13 @@ private:
             g.drawRoundedRectangle (r.reduced (0.5f), 4.0f, 1.0f);
 
             g.setColour (textCol);
-            g.setFont (juce::Font (juce::FontOptions (fontSize, isBold ? juce::Font::bold : jug.drawText (getButtonText(), r, juce::Justification::centred, false);
+            g.setFont (juce::Font (juce::FontOptions (fontSize, isBold ? juce::: juce::Font::plain))); juce::Justification::centred, false);
         }
 
     private:
         juce::Colour bgCol { 0xff27272a };
-        borderCol { 0xff3f3f46 }; 0xffa1a1aa };
+        juce::Colour borderCol { 0xff3f3f46 };
+        juce::Colour textCol { 0xffa1a1aa };
         float fontSize = 11.0f;
         bool isBold = true;
     };
