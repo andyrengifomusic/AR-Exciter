@@ -747,14 +747,16 @@ enum class SpectrumView { In, Out };
                                     || snap.routing != static_cast<int> (meta.defaultRouting);
 
             const juce::Colour bandCol (meta.colorArgb);
-            const juce::Colour strokeBaseCol = isModified ? bandCol : juconst float peakLift = (snap.drive / kMaxDriveDb) * maxLift;
+            const juce::Colour strokeBaseCol = isModified ? bandCol : juce::Colours::white;
+            const float peakLift = (snap.drive / kMaxDriveDb) * maxLift;
             const auto nodePos = getBandNodePosition (idx);
 
             // Build curve points ensuring exact center frequency sample is included
             constexpr int kSteps = 200;
             std::vector<float> sampleXs;
             sampleXs.reserve (kSteps + 2);
-            bool insertedCenter = false;
+            const float xNormCenter = std::clamp ((nodePos.x - left) / std::max (1.0f, w), 0.0f, 1.0f);
+            for (int s = 0; s <= kSteps; ++s)
             const float xNormCenter = (nodePos.x - left) /(1.0f, w);; ++s)
             {
                 const float xn = static_cast<float> (s) / static_cast<float> (kSteps);
