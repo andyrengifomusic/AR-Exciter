@@ -47,12 +47,21 @@ public:
     std::atomic<int> uiSelectedBand { 1 };
     std::atomic<int> uiSpectrumView { 1 }; // 0 = IN, 1 = OUT
     std::atomic<int> uiEditorWidth  { 880 };
-    uiEditorHeight { 560 };::ParameterLayout createParameterLayout();
+    uiEditorHeight { 560 };ValueTreeState::ParameterLayout createParameterLayout();
 
     struct CachedBandAtoms
     {
         std::atomic<float>* freq = nullptr;
-q = nullptr;mode = nullptr;enabled = nullptr;soloPlus = nullptr; apvts;
+        std::atomic<float>* q = nullptr;
+        std::atomic<float>* drive = nullptr;
+        std::atomic<float>* mode = nullptr;
+        std::atomic<float>* routing = nullptr;
+        std::atomic<float>* enabled = nullptr;
+        std::atomic<float>* solo = nullptr;
+        std::atomic<float>* soloPlus = nullptr;
+    };
+
+    juce::AudioProcessorValueTreeState apvts;
     ar_exciter::ExciterDSP dsp;
     std::atomic<double> currentSampleRate { 48000.0 };
 
