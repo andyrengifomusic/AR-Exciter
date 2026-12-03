@@ -45,7 +45,8 @@ private:
             g.drawRoundedRectangle (r.reduced (0.5f), 4.0f, 1.0f);
 
             g.setColour (textCol);
-            g.setFont (juce::Font (juce::FontOptions (fontSize, isBold ? juce::: juce::Font::plain))); juce::Justification::centred, false);
+            g.setFont (juce::Font (juce::FontOptions (fontSize, isBold ? juce::Font::bold : juce::Font::plain)));
+            g.drawText (getButtonText(), getLocalBounds(), juce::Justification::centred, false);
         }
 
     private:
