@@ -104,7 +104,8 @@ ARExciterAudioProcessorEditor::ARExciterAudioProcessorEditor (ARExciterAudioProc
     soloButton.onClick = [this]
     {
         const auto soloId     = ARExciterAudioProcessor::bandParamId (activeBandId - 1, "solo");
-        const auto soloPlusId = ARExciter(activeBandId - 1, "soloPlus");     = apvts.getParameter (soloId);
+        const auto soloPlusId = ARExciterAudioProcessor::bandParamId (activeBandId - 1, "soloPlus");
+        auto* soloParam     = apvts.getParameter (soloId);
         auto* soloPlusParam = apvts.getParameter (soloPlusId);
         if (soloParam != nullptr)
         {
@@ -154,9 +155,14 @@ ARExciterAudioProcessorEditor::ARExciterAudioProcessorEditor (ARExciterAudioProc
     driveMaxLabel.setJustificationType (juce::Justification::centredRight);
     addAndMakeVisible (driveMaxLabel);
 
-    algoHeaderLabel.setText ("HARMONIC ALGORITHM", jualgoHeaderLabel.setFont (juce::Font (juce::FontOptions (10.0f, jualgoHeaderLabel.setColour (juce::Label::textColourId, ju(0xffa1a1aa));addAndMakeVisible (algoHeaderLabel);
+    algoHeaderLabel.setText ("HARMONIC ALGORITHM", juce::dontSendNotification);
+    algoHeaderLabel.setFont (juce::Font (juce::FontOptions (10.0f, juce::Font::bold)));
+    algoHeaderLabel.setColour (juce::Label::textColourId, juce::Colour (0xffa1a1aa));
+    algoHeaderLabel.setJustificationType (juce::Justification::centred);
+    addAndMakeVisible (algoHeaderLabel);
 
-    const auto& modeNames = arfor (int i = 0; i < modeNames.size(); ++i)
+    const auto& modeNames = ar_exciter::getSaturationModeNames();
+    for (int i = 0; i < modeNames.size(); ++i)
         algoComboBox.addItem (modeNames[i], i + 1);
     algoComboBox.setJustificationType (juce::Justification::centredLeft);
     addAndMakeVisible (algoComboBox);
