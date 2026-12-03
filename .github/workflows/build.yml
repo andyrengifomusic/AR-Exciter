@@ -1,0 +1,74 @@
+name: Build AR Exciter (VST3 / AU / Standalone)
+
+on:
+  push:
+    branches: [ main, master ]
+branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Windows x64 (VST3 + Standalone)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache JUCE FetchContent
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: juce-8.0.4-win-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Stage Artifacts
+        shell: pwsh
+        New-Item -ItemType Directory -Force -Path dist/VST3, dist/Standalone | Out-Null
+          Copy-Item -Recurse -Force "build/ARExciter_artefacts/Release/VST3/*" dist/VST3/
+          Copy-Item -Recurse -Force "build/ARExciter_artefacts/Release/Standalone/*" dist/Standalone/
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AR-Exciter-Windows-x64
+build-macos:
+    name: macOS Universal (VST3 + AU + Standalone)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache JUCE FetchContent
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: juce-8.0.4-mac-${{ hashFiles('CMakeLists.txt') }}
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Ad-hoc Sign & Stage Artifacts
+        run: |
+          mkdir -p dist/VST3 dist/AU dist/Standalone
+          cp -R "build/ARExciter_artefacts/Release/VST3/"* dist/VST3/
+          cp -R "build/ARExciter_artefacts/Release/AU/"* dist/AU/
+          cp -R "build/ARExciter_artefacts/Release/Standalone/"* dist/Standalone/
+          codesign --force --deep --sign - "dist/VST3/AR Exciter.vst3"
+          codesign --force --deep --sign - "dist/AU/AR Exciter.component"
+          codesign --force --deep --sign - "dist/Standalone/AR Exciter.app"
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AR-Exciter-macOS-Universal
+          path: dist/
