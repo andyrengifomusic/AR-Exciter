@@ -415,7 +415,8 @@ void ARExciterAudioProcessorEditor::paint (juce::Graphics& g)
         float y = static_cast<float> (brandingBounds.getY() + 2);
 
         g.setColour (juce::Colour (0xffe4e4e7));
-        g.setFont (juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 13.5f, jug.drawText ("A | R", juce::Rectangle<float> (cx - 120.0f, y, 240.0f, 16.0f),
+                g.setFont (juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 13.5f, juce::Font::bold)));
+        g.drawText ("A | R", juce::Rectangle<float> (cx - 120.0f, y, 240.0f, 16.0f),
                     juce::Justification::centred, false);
         y += 19.0f;
 
