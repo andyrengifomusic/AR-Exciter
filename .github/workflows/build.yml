@@ -37,11 +37,11 @@ jobs:
 
       - name: Upload Windows Artifacts
         uses: actions/upload-artifact@v4
+        with:
           name: AR-Exciter-Windows-x64
           path: dist/
 
   build-macos:
-build-macos:
     name: macOS Universal (VST3 + AU + Standalone)
     runs-on: macos-latest
 
