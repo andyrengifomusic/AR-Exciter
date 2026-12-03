@@ -564,7 +564,8 @@ private:
                 sat = (v > 0.0) ? std::tanh (v) : (std::tanh (v * 1.3) * 0.8);
                 break;
 
-            case SaturationMode::sat = std::clamp (v * 1.4, -0.8, 0.8);
+            case SaturationMode::Diode:
+                sat = std::clamp (v * 1.4, -0.8, 0.8);
                 break;
 
             case SaturationMode::SolidState:
@@ -608,7 +609,10 @@ sat = v;
     std::unique_ptr<juce::dsp::Oversampling<double>> oversampling;
     juce::AudioBuffer<double> doubleBuffer;
 
-    juce::SmoothedValue<double, juce::ValueSmoothingTypes::Linear> inGainSmooth;
+    juce::SmoothedValue<double, juce::ValueSmoothingTypes::Linear> outGainSmooth;
+    juce::SmoothedValue<double, juce::ValueSmoothingTypes::Linear> mixSmooth;
+
+    std::array<BandState, kNumBands> bandStates;
     juce::SmoothedValue<double, juce::outGainSmooth;mixSmooth;
     DCBlocker64 harmonicDcBlocker;
 
