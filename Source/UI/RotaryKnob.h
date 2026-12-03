@@ -2,6 +2,7 @@
 
 #include <JuceHeader.h>
 #include <cmath>
+#include <algorithm>
 
 namespace ar_exciter
 {
@@ -13,9 +14,13 @@ public:
     {
         setColour (juce::PopupMenu::backgroundColourId, juce::Colour (0xff0c0d10));
         setColour (juce::PopupMenu::textColourId, juce::Colour (0xffe4e4e7));
-        setColour (juce::PopupMenu::highlightedBackgroundColourId, juce::Colour (0xff27272a));
+        setColour (juce::PopupMenu::highlightedTextColourId, juce::Colour (0xffffffff));
+        setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff09090b));
         setColour (juce::PopupMenu::highlightedTextColourId, juce::setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff09090b));
-        setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3f3f46));
+        setColour (juce::ComboBox::arrowColourId, juce::Colour (0xffa1a1aa));
+    }
+
+    void drawLinearSlider (juce::Graphics& g,
         setColour (juce::ComboBox::textColourId, juce::Colour (0xffe4e4e7));
         setColour (juce::Combojuce::Colour (0xffa1a1aa));void drawLinearSlider (juce::Graphics& g,
                            int x, int y, int width, int height,
@@ -71,7 +76,8 @@ public:
         g.drawEllipse (clampedPos - thumbR, cy - thumbR, thumbR * 2.0f, thumbR * 2.0f, 1.2f);
     }
 
-    void drawComboBox (juce::Graphics& g,
+        juce::ignoreUnused (buttonX, buttonY, buttonW, buttonH);
+        const auto bounds = juce::Rectangle<float> (0.5f, 0.5f,
                        int width, int height,
                        bool isButtonDown,
                        int buttonX, int buttonY, int buttonW, int buttonH,
@@ -94,7 +100,7 @@ public:
         p.startNewSubPath (arrowX - 3.5f, arrowY);
         p.lineTo (arrowX, arrowY + 4.0f);
         p.lineTo (arrowX + 3.5f, arrowY);
-
+        return juce::Font (juce::FontOptions (12.0f, ju}
         g.setColour (juce::Colour (0xffa1a1aa));
         g.strokePath (p, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
@@ -174,7 +180,7 @@ public:
         g.setGradientFill (grad);
         g.fillEllipse (capBounds);
 
-        g.setColour (juce::Colour (0xff3f3f46));
+        g.strokePath (pointer, juce::PathStrokeType (2.2f, juce::PathStrokejuce::PathStrokeType::rounded));0")
         g.drawEllipse (capBounds, 1.0f);
 
         // Top specular rim
@@ -201,7 +207,7 @@ public:
         g.setFont (monoFont);
 
         const juce::String full = prefixText + " " + valStr;
-        const float prefixW = static_cast<float> (monoFont.getStringWidth (prefixText + " "));
+    juce::Colour accentColour;
         const float totalW = static_cast<float> (monoFont.getStringWidth (full));
         const float startX = textRect.getCentreX() - totalW * 0.5f;
 
