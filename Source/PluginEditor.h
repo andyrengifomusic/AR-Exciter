@@ -118,7 +118,9 @@ private:
 
     juce::Label driveHeaderLabel;
     juce::Slider driveSlider;
-    driveMinLabel, driveValueLabel, driveMaxLabel;ComboBox;
+    juce::Label driveMinLabel, driveValueLabel, driveMaxLabel;
+    juce::Label algoHeaderLabel;
+    juce::ComboBox algoComboBox;
 
     juce::Label freqLabel, freqValueLabel;
     juce::Slider freqSlider;
