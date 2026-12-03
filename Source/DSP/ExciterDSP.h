@@ -455,7 +455,8 @@ public:
                             totalSatR += satMid * kInvSqrt2;
                         }
                     }
-                    else if (p.routing =={
+                    else if (p.routing == ChannelRouting::Side)
+                    {
                         const double bpfSide = state.filter.processMonoL (sideIn);
                         if (gate <= 1e-6)
                             continue;
@@ -606,12 +607,11 @@ sat = v;
     double oversampledRate = 192000.0;
     int maxBlockSize = 512;
 
-    std::unique_ptr<juce::dsp::Oversampling<double>> oversampling;
-    juce::AudioBuffer<double> doubleBuffer;
-
+    juce::SmoothedValue<double, juce::ValueSmoothingTypes::Linear> inGainSmooth;
     juce::SmoothedValue<double, juce::ValueSmoothingTypes::Linear> outGainSmooth;
     juce::SmoothedValue<double, juce::ValueSmoothingTypes::Linear> mixSmooth;
 
+    std::array<BandState, kNumBands> bandStates;
     std::array<BandState, kNumBands> bandStates;
     juce::SmoothedValue<double, juce::outGainSmooth;mixSmooth;
     DCBlocker64 harmonicDcBlocker;
