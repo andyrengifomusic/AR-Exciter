@@ -55,11 +55,17 @@ struct BandMetadata
 
 inline constexpr std::array<BandMetadata, kNumBands> kDefaultBandMetadata {{
     { 1, "Sub / Bass",   "Sub",   65.0f,    1.15f, 0.0f, SaturationMode::WarmTube,   ChannelRouting::Mid,    0xfff59e0b },
-    { 2, "Low Mid",      "Low",   180.0f,   1.35f, 0.0f,ChannelRouting::Stereo, 0xff10b981 }, 3, "Low-Mid Body", "LoMid", 460.0f,   1.45f, 0.0f, SaturationMode::Tape,       ChannelRouting::Stereo, 0xff14b8a6 },
+    { 2, "Low Mid",      "Low",   180.0f,   1.35f, 0.0f, SaturationMode::Tape,       ChannelRouting::Stereo, 0xff10b981 },
+    { 3, "Low-Mid Body", "LoMid", 460.0f,   1.45f, 0.0f, SaturationMode::Tape,       ChannelRouting::Stereo, 0xff14b8a6 },
     { 4, "Mid",          "Mid",   1150.0f,  1.50f, 0.0f, SaturationMode::ClassA,     ChannelRouting::Stereo, 0xff06b6d4 },
     { 5, "Presence",     "Pres",  2700.0f,  1.55f, 0.0f, SaturationMode::Tube,       ChannelRouting::Stereo, 0xff3b82f6 },
     { 6, "High Mid",     "HiMid", 6000.0f,  1.45f, 0.0f, SaturationMode::Tube,       ChannelRouting::Stereo, 0xff8b5cf6 },
-    { 7, "Air / Treble", "Air",   12800.0f, 1.15f, 0.0f, SaturationChannelRouting::Side,   0xffec4899 }getSaturationModeNames()
+    { 7, "Air / Treble", "Air",   12800.0f, 1.15f, 0.0f, SaturationMode::SolidState, ChannelRouting::Side,   0xffec4899 }
+}};
+
+inline const juce::StringArray& getSaturationModeNames()
+{
+    static const juce::StringArray names {
         "Tube", "Warm Tube", "Tape", "Class A", "Diode", "Solid State", "Digital", "Clean"
     };
     return names;
