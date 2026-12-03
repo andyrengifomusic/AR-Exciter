@@ -14,15 +14,12 @@ public:
     {
         setColour (juce::PopupMenu::backgroundColourId, juce::Colour (0xff0c0d10));
         setColour (juce::PopupMenu::textColourId, juce::Colour (0xffe4e4e7));
+        setColour (juce::PopupMenu::highlightedBackgroundColourId, juce::Colour (0xff27272a));
         setColour (juce::PopupMenu::highlightedTextColourId, juce::Colour (0xffffffff));
         setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff09090b));
-        setColour (juce::PopupMenu::highlightedTextColourId, juce::setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff09090b));
-        setColour (juce::ComboBox::arrowColourId, juce::Colour (0xffa1a1aa));
-    }
-
-    void drawLinearSlider (juce::Graphics& g,
+        setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3f3f46));
         setColour (juce::ComboBox::textColourId, juce::Colour (0xffe4e4e7));
-        setColour (juce::Combojuce::Colour (0xffa1a1aa));void drawLinearSlider (juce::Graphics& g,
+        setColour (juce::ComboBox::arrowColourId, ju(0xffa1a1aa));
                            int x, int y, int width, int height,
                            float sliderPos,
                            float minSliderPos,
@@ -40,7 +37,8 @@ public:
         const float cy = static_cast<float> (y) + static_cast<float> (height) * 0.5f;
         const float left = static_cast<float> (x) + 4.0f;
         const float right = static_cast<float> (x + width) - 4.0f;
-        const float trackW =(1.0f, right - left); right);
+        const float trackW = std::max (1.0f, right - left);
+        const float clampedPos = std::clamp (sliderPos, left, std::max (left, right));
         const auto trackColour = slider.findColour (juce::Slider::trackColourId);
         const auto thumbColour = slider.findColour (juce::Slider::thumbColourId);
 
@@ -76,14 +74,14 @@ public:
         g.drawEllipse (clampedPos - thumbR, cy - thumbR, thumbR * 2.0f, thumbR * 2.0f, 1.2f);
     }
 
-        juce::ignoreUnused (buttonX, buttonY, buttonW, buttonH);
-        const auto bounds = juce::Rectangle<float> (0.5f, 0.5f,
+    void drawComboBox (juce::Graphics& g,
                        int width, int height,
                        bool isButtonDown,
                        int buttonX, int buttonY, int buttonW, int buttonH,
                        juce::ComboBox& box) override
     {
-        (buttonX, buttonY, buttonW, buttonH);> (0.5f, 0.5f,
+        juce::ignoreUnused (buttonX, buttonY, buttonW, buttonH);
+        const auto bounds = juce::Rectangle<float> (0.5f, 0.5f,
                                                     static_cast<float> (width) - 1.0f,
                                                     static_cast<float> (height) - 1.0f);
 
@@ -107,7 +105,8 @@ public:
 
     juce::Font getComboBoxFont (juce::ComboBox&) override
     {
-        return juce::Font (juce::FontOptions (12.0f, ju}
+        return juce::Font (juce::FontOptions (12.0f, juce::Font::plain));
+    }
 
     void positionComboBoxText (juce::ComboBox& box, juce::Label& label) override
     {
@@ -180,7 +179,7 @@ public:
         g.setGradientFill (grad);
         g.fillEllipse (capBounds);
 
-        g.strokePath (pointer, juce::PathStrokeType (2.2f, juce::PathStrokejuce::PathStrokeType::rounded));0")
+        g.setColour (juce::Colour (0xff3f3f46));
         g.drawEllipse (capBounds, 1.0f);
 
         // Top specular rim
@@ -198,7 +197,7 @@ public:
         pointer.lineTo (cx + sinA * outerR, cy - cosA * outerR);
 
         g.setColour (accentColour);
-        g.strokePath (pointer, juce::PathStrokeType (2.2f, juce::PathStrokeType::curved, juce::PathStroke// Bottom readout label ("OUT +0.0")
+        g.strokePath (pointer, ju(2.2f, juce::PathStrokeType::curved, juce::Path// Bottom readout label ("OUT +0.0")
         const float val = static_cast<float> (getValue());
         const juce::String valStr = (val > 0.05f ? "+" : "") + juce::String (val, 1);
 
@@ -207,7 +206,8 @@ public:
         g.setFont (monoFont);
 
         const juce::String full = prefixText + " " + valStr;
-    juce::Colour accentColour;
+        const float prefixW = static_cast<float> (monoFont.getStringWidth (prefixText + " "));
+
         const float totalW = static_cast<float> (monoFont.getStringWidth (full));
         const float startX = textRect.getCentreX() - totalW * 0.5f;
 
@@ -222,7 +222,8 @@ public:
 
 private:
     juce::String prefixText;
-accentColour;
+    juce::Colour accentColour;
+
 };
 
 } // namespace ar_exciter
