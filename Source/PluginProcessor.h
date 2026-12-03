@@ -47,7 +47,9 @@ public:
     std::atomic<int> uiSelectedBand { 1 };
     std::atomic<int> uiSpectrumView { 1 }; // 0 = IN, 1 = OUT
     std::atomic<int> uiEditorWidth  { 880 };
-    uiEditorHeight { 560 };ValueTreeState::ParameterLayout createParameterLayout();
+    std::atomic<int> uiEditorHeight { 560 };
+
+static juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout();
 
     struct CachedBandAtoms
     {
