@@ -3,7 +3,8 @@
 
 ARExciterAudioProcessor::ARExciterAudioProcessor()
     : AudioProcessor (BusesProperties()
-                        .withInput  ("Input",  juce::AudioChanneltrue))),
+                        .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
+                        .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
       apvts (*this, nullptr, "PARAMETERS", createParameterLayout())
 {
     inputGainAtom  = apvts.getRawParameterValue ("inputGain");
@@ -54,12 +55,14 @@ juce::AudioProcessorValueTreeState::ParameterLayout ARExciterAudioProcessor::cre
         100.0f,
         juce::AudioParameterFloatAttributes().withLabel ("%")));
 
-    const auto& modeNames = arconst auto& routingNames = ar_exciter::getChannelRoutingNames();
+    const auto& modeNames = ar_exciter::getSaturationModeNames();
+    const auto& routingNames = ar_exciter::getChannelRoutingNames();
 
     for (int i = 0; i < ar_exciter::kNumBands; ++i)
     {
         const auto& meta = ar_exciter::kDefaultBandMetadata[static_cast<size_t> (i)];
-        const juce::String prefix = "Band " + ju(i + 1) + " (" + juce::String (meta.shortName) + ") ";NormalisableRange<float> freqRange (ar_exciter::kMinFreqHz, ar_exciter::kMaxFreqHz, 0.1f);
+        const juce::String prefix = "Band " + juce::String (i + 1) + " (" + juce::String (meta.shortName) + ") ";
+        juce::NormalisableRange<float> freqRange (ar_exciter::kMinFreqHz, ar_exciter::kMaxFreqHz, 0.1f);
         freqRange.setSkewForCentre (500.0f);
 
         params.push_back (std::make_unique<juce::AudioParameterFloat> (
@@ -73,14 +76,15 @@ juce::AudioProcessorValueTreeState::ParameterLayout ARExciterAudioProcessor::cre
         qRange.setSkewForCentre (1.2f);
 
         params.push_back (std::make_unique<juce::AudioParameterFloat> (
-{ bandParamId (i, "q"), 1 },",
+            juce::ParameterID { bandParamId (i, "q"), 1 },
+            prefix + "Q",
             qRange,
             meta.defaultQ));
 
         params.push_back (std::make_unique<juce::AudioParameterFloat> (
             juce::ParameterID { bandParamId (i, "drive"), 1 },
             prefix + "Drive",
-            juce::NormalisableRange<float> (arar_exciter::kMaxDriveDb, 0.05f),
+            juce::NormalisableRange<float> (ar_exciter::kMinDriveDb, ar_exciter::kMaxDriveDb, 0.05f),
             meta.defaultDrive,
             juce::AudioParameterFloatAttributes().withLabel ("dB")));
 
@@ -117,7 +121,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout ARExciterAudioProcessor::cre
 
 const juce::String ARExciterAudioProcessor::getName() const { return JucePlugin_Name; }
 bool ARExciterAudioProcessor::acceptsMidi() const { return false; }
-bool ARExciterconst { return false; } const { return false; }
+bool ARExciterAudioProcessor::producesMidi() const { return false; }
+bool ARExciterAudioconst { return false; }
 double ARExciterAudioProcessor::getTailLengthSeconds() const { return 0.0; }
 int ARExciterAudioProcessor::getNumPrograms() { return 1; }
 int ARExciterAudioProcessor::getCurrentProgram() { return 0; }
@@ -125,7 +130,9 @@ void ARExciterAudioProcessor::setCurrentProgram (int) {}
 const juce::String ARExciterAudioProcessor::getProgramName (int) { return {}; }
 void ARExciterAudioProcessor::changeProgramName (int, const juce::String&) {}
 
-void ARExciter(double sampleRate, int samplesPerBlock)store (sampleRate, std::memory_order_relaxed);
+void ARExciterAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
+{
+    currentSampleRate.store (sampleRate, std::memory_order_relaxed);
     dsp.prepare (sampleRate, samplesPerBlock);
     setLatencySamples (dsp.getLatencySamples());
 }
