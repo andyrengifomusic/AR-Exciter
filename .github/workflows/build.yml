@@ -30,14 +30,17 @@ jobs:
 
       - name: Stage Artifacts
         shell: pwsh
-        New-Item -ItemType Directory -Force -Path dist/VST3, dist/Standalone | Out-Null
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/VST3, dist/Standalone | Out-Null
           Copy-Item -Recurse -Force "build/ARExciter_artefacts/Release/VST3/*" dist/VST3/
           Copy-Item -Recurse -Force "build/ARExciter_artefacts/Release/Standalone/*" dist/Standalone/
 
       - name: Upload Windows Artifacts
         uses: actions/upload-artifact@v4
-        with:
           name: AR-Exciter-Windows-x64
+          path: dist/
+
+  build-macos:
 build-macos:
     name: macOS Universal (VST3 + AU + Standalone)
     runs-on: macos-latest
