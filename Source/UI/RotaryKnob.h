@@ -101,7 +101,6 @@ public:
         p.startNewSubPath (arrowX - 3.5f, arrowY);
         p.lineTo (arrowX, arrowY + 4.0f);
         p.lineTo (arrowX + 3.5f, arrowY);
-        return juce::Font (juce::FontOptions (12.0f, ju}
         g.setColour (juce::Colour (0xffa1a1aa));
         g.strokePath (p, juce::PathStrokeType (1.5f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
     }
