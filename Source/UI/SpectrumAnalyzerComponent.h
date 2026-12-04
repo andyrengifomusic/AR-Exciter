@@ -371,7 +371,9 @@ enum class SpectrumView { In, Out };
             g.setFont (monoFont);
 
             const juce::String driveText = "+" + juce::String (drive, 1);
-            constfreqText = (freq >= 1000.0f)(freq / 1000.0f, 1) + "k")               : juce::String (juce::roundToInt (freq));
+            const juce::String freqText = (freq >= 1000.0f)
+                                              ? (juce::String (freq / 1000.0f, 1) + "k")
+                                              : juce::String (juce::roundToInt (freq));
 
             const float rightPad = 5.0f;
             const float driveW = 28.0f;
@@ -404,10 +406,10 @@ enum class SpectrumView { In, Out };
         inToggleBtn.setActiveStyle (spectrumView == SpectrumView::In,
                                     juce::Colour (0xff082f49),
                                     juce::Colour (0xff7dd3fc),
-(0x990ea5e9));Style (spectrumView == SpectrumView::Out,
+                                    juce::Colour (0x990ea5e9));
+        outToggleBtn.setActiveStyle (spectrumView == SpectrumView::Out,
                                      juce::Colour (0xff022c22),
-                                     juce::Colour (0xff6ee7b7),
-                                     juce::Colour (0x9910b981));
+                               (0xff6ee7b7),10b981));
     }
 
     void refreshBandSnapshots()
