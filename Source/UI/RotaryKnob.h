@@ -199,11 +199,14 @@ public:
         pointer.lineTo (cx + sinA * outerR, cy - cosA * outerR);
 
         g.setColour (accentColour);
-        g.strokePath (pointer, ju(2.2f, juce::PathStrokeType::curved, juce::Path// Bottom readout label ("OUT +0.0")
+        g.strokePath (pointer, juce::PathStrokeType (2.2f, juce::PathStrokeType::curved, juce::PathStrokeType::rounded));
+
+        // Bottom readout label ("OUT +0.0")
         const float val = static_cast<float> (getValue());
         const juce::String valStr = (val > 0.05f ? "+" : "") + juce::String (val, 1);
 
-        const auto textRect = bounds.removeFromBottom (labelH);
+        auto boundsCopy = bounds;
+        const auto textRect = boundsCopy.removeFromBottom (labelH);
         const auto monoFont = juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 10.0f, juce::Font::bold));
         g.setFont (monoFont);
 
