@@ -755,9 +755,9 @@ enum class SpectrumView { In, Out };
             constexpr int kSteps = 200;
             std::vector<float> sampleXs;
             sampleXs.reserve (kSteps + 2);
+            bool insertedCenter = false;
             const float xNormCenter = std::clamp ((nodePos.x - left) / std::max (1.0f, w), 0.0f, 1.0f);
             for (int s = 0; s <= kSteps; ++s)
-            const float xNormCenter = (nodePos.x - left) /(1.0f, w);; ++s)
             {
                 const float xn = static_cast<float> (s) / static_cast<float> (kSteps);
                 if (! insertedCenter && xn >= xNormCenter)
