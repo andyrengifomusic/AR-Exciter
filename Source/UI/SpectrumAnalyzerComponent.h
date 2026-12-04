@@ -201,10 +201,12 @@ static constexpr int kFftOrder = 13; // 2^13 = 8192 samples
 
     void mouseUp (const juce::MouseEvent&) override
     {
-        if (draggingBandId > 0)
-        {
-            if (auto* freqParam = apvts.getParameter (ARExciterAudioProcessor::bandParamId (draggingBandId - 1, "freq")))
-                freqParam->endChangeGesture();
+            if (auto* driveParam = apvts.getParameter (ARExciterAudioProcessor::bandParamId (hitBand - 1, "drive")))
+            {
+                driveParam->beginChangeGesture();
+                driveParam->setValueNotifyingHost (driveParam->convertTo0to1 (0.0f));
+                driveParam->endChangeGesture();
+            }
             if (auto* driveParam = apvts.getParameter (ARExciterAudioProcessor::bandParamId (draggingBandId - 1, "drive")))
                 driveParam->endChangeGesture();
 
