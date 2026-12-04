@@ -19,7 +19,10 @@ public:
         setColour (juce::ComboBox::backgroundColourId, juce::Colour (0xff09090b));
         setColour (juce::ComboBox::outlineColourId, juce::Colour (0xff3f3f46));
         setColour (juce::ComboBox::textColourId, juce::Colour (0xffe4e4e7));
-        setColour (juce::ComboBox::arrowColourId, ju(0xffa1a1aa));
+        setColour (juce::ComboBox::arrowColourId, juce::Colour (0xffa1a1aa));
+    }
+
+    void drawLinearSlider (juce::Graphics& g,
                            int x, int y, int width, int height,
                            float sliderPos,
                            float minSliderPos,
