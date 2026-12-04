@@ -404,7 +404,7 @@ enum class SpectrumView { In, Out };
         inToggleBtn.setActiveStyle (spectrumView == SpectrumView::In,
                                     juce::Colour (0xff082f49),
                                     juce::Colour (0xff7dd3fc),
-                                    (0x990ea5e9));Out,
+(0x990ea5e9));Style (spectrumView == SpectrumView::Out,
                                      juce::Colour (0xff022c22),
                                      juce::Colour (0xff6ee7b7),
                                      juce::Colour (0x9910b981));
@@ -452,7 +452,8 @@ enum class SpectrumView { In, Out };
 
         const int numBins = kFftSize / 2;
         const float normFactor = static_cast<float> (kFftSize) * 0.25f;
-        const double sr =(8000.0, processor.getCurrentSampleRate());4, plotBounds.getWidth() / 2);
+        const double sr = std::max (8000.0, processor.getCurrentSampleRate());
+        const int numPoints = std::max (64, plotBounds.getWidth() / 2);
         if (static_cast<int> (smoothedSpectrumDb.size()) != numPoints)
             smoothedSpectrumDb.assign (static_cast<size_t> (numPoints), kMinDb);
 
