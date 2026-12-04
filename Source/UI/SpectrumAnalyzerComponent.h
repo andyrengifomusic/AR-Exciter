@@ -10,7 +10,10 @@
 namespace ar_exciter
 {
 
-class Spectrumjuce::Component,static constexpr int kFftOrder = 13; // 2^13 = 8192 samples
+class SpectrumAnalyzerComponent : public juce::Component,
+                                  private juce::Timer
+{
+static constexpr int kFftOrder = 13; // 2^13 = 8192 samples
     static constexpr int kFftSize  = 1 << kFftOrder;
     static constexpr float kMinDb  = -90.0f;
     static constexpr float kMaxDb  = 0.0f;
@@ -62,7 +65,8 @@ class Spectrumjuce::Component,static constexpr int kFftOrder = 13; // 2^13 = 819
 
         outToggleBtn.onClick = [this]
         {
-            spectrumView = Spectrumprocessor.uiSpectrumView.store (1, std::memory_order_relaxed);
+            spectrumView = SpectrumView::Out;
+            processor.uiSpectrumView.store (1, std::memory_order_relaxed);
             updateToggleButtonStyles();
             repaint();
         };
@@ -132,7 +136,7 @@ class Spectrumjuce::Component,static constexpr int kFftOrder = 13; // 2^13 = 819
         // Hz ruler strip aligned 1:1 with plot area (leaving 40px left dB ruler)
         area.removeFromTop (2);
         auto hzRow = area.removeFromTop (16);
-        hzRulerBounds = hzRow.withTrimLeft (40);
+        hzRulerBounds = hzRow.withTrimmedLeft (40);
 
         area.removeFromTop (4);
         area.removeFromBottom (4);
@@ -158,7 +162,8 @@ class Spectrumjuce::Component,static constexpr int kFftOrder = 13; // 2^13 = 819
         if (inToggleBtn.getBounds().getWidth() > 0)
         {
             auto switchBg = inToggleBtn.getBounds().getUnion (outToggleBtn.getBounds()).expanded (2).toFloat();
-            g.setColour ((0xff09090b)); 4.0f);
+            g.setColour (juce::Colour (0xff09090b));
+            g.fillRoundedRectangle (switchBg, 4.0f);
             g.setColour (juce::Colour (0xff27272a));
             g.drawRoundedRectangle (switchBg, 4.0f, 1.0f);
         }
