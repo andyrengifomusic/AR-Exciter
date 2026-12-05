@@ -701,7 +701,8 @@ enum class SpectrumView { In, Out };
         // Real-time Spectrum Line + Gradient Fill
         if (smoothedSpectrumDb.size() >= 2)
         {
-            const juce::Colour lineColour = (spectrumView ==? juce::Colour (0xff38bdf8)
+            const juce::Colour lineColour = (spectrumView == SpectrumView::In)
+                                                ? juce::Colour (0xff38bdf8)
                                                 : juce::Colour (0xff34d399);
 
             juce::Path linePath;
