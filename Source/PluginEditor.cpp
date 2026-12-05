@@ -291,7 +291,9 @@ void ARExciterAudioProcessorEditor::bindActiveBand (int bandId)
     qSlider.setDoubleClickReturnValue (true, meta.defaultQ);
 
     bandTitleLabel.setText (juce::String (meta.name).toUpperCase(), juce::dontSendNotification);
-    bandIndexLabel.setText ("Banda " +(activeBandId)
+    bandIndexLabel.setText (
+        "Banda " + juce::String (activeBandId)
+            + " de " + juce::String (ar_exciter::kNumBands),
                             juce::dontSendNotification);
 
     refreshControlReadouts();
@@ -310,12 +312,14 @@ void ARExciterAudioProcessorEditor::refreshControlReadouts()
     const float driveVal = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "drive"))->load (std::memory_order_relaxed);
     const float freqVal  = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "freq"))->load (std::memory_order_relaxed);
     const float qVal     = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "q"))->load (std::memory_order_relaxed);
-    const bool enabled   = apvts.getRawParameterValue (ARExciterAudio(idx, "enabled"))->load (std::memory_order_relaxed) >=0.5f;
     const bool enabled = apvts.getRawParameterValue (
         ARExciterAudioProcessor::bandParamId (idx, "enabled"))
         ->load (std::memory_order_relaxed) >= 0.5f;
     const bool solo = apvts.getRawParameterValue (
         ARExciterAudioProcessor::bandParamId (idx, "solo"))
+        ->load (std::memory_order_relaxed) >= 0.5f;
+    const bool soloPlus = apvts.getRawParameterValue (
+        ARExciterAudioProcessor::bandParamId (idx, "soloPlus"))
         ->load (std::memory_order_relaxed) >= 0.5f;
     const int routing    = static_cast<int> (std::lround (apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "routing"))->load (std::memory_order_relaxed)));
 
