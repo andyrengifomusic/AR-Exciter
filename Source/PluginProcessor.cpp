@@ -122,7 +122,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout ARExciterAudioProcessor::cre
 const juce::String ARExciterAudioProcessor::getName() const { return JucePlugin_Name; }
 bool ARExciterAudioProcessor::acceptsMidi() const { return false; }
 bool ARExciterAudioProcessor::producesMidi() const { return false; }
-bool ARExciterAudioconst { return false; }
+bool ARExciterAudioProcessor::isMidiEffect() const { return false; }
 double ARExciterAudioProcessor::getTailLengthSeconds() const { return 0.0; }
 int ARExciterAudioProcessor::getNumPrograms() { return 1; }
 int ARExciterAudioProcessor::getCurrentProgram() { return 0; }
