@@ -291,7 +291,7 @@ void ARExciterAudioProcessorEditor::bindActiveBand (int bandId)
     qSlider.setDoubleClickReturnValue (true, meta.defaultQ);
 
     bandTitleLabel.setText (juce::String (meta.name).toUpperCase(), juce::dontSendNotification);
-    bandIndexLabel.setText ("Banda " +(activeBandId) + " de " + juce::String (ar_exciter::kNumBands),
+    bandIndexLabel.setText ("Banda " +(activeBandId)
                             juce::dontSendNotification);
 
     refreshControlReadouts();
@@ -311,8 +311,12 @@ void ARExciterAudioProcessorEditor::refreshControlReadouts()
     const float freqVal  = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "freq"))->load (std::memory_order_relaxed);
     const float qVal     = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "q"))->load (std::memory_order_relaxed);
     const bool enabled   = apvts.getRawParameterValue (ARExciterAudio(idx, "enabled"))->load (std::memory_order_relaxed) >=0.5f;
-    const bool solo      = apvts.getRawParameterValue (ARExciter(idx, "solo"))->load (std::memory_order_relaxed) >= 0.5f;
-    const bool soloPlus  = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "soloPlus"))->load (std::memory_order_relaxed) >= 0.5f;
+    const bool enabled = apvts.getRawParameterValue (
+        ARExciterAudioProcessor::bandParamId (idx, "enabled"))
+        ->load (std::memory_order_relaxed) >= 0.5f;
+    const bool solo = apvts.getRawParameterValue (
+        ARExciterAudioProcessor::bandParamId (idx, "solo"))
+        ->load (std::memory_order_relaxed) >= 0.5f;
     const int routing    = static_cast<int> (std::lround (apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "routing"))->load (std::memory_order_relaxed)));
 
     driveValueLabel.setText ("+" + juce::String (driveVal, 1) + " dB", juce::dontSendNotification);
@@ -335,7 +339,15 @@ void ARExciterAudioProcessorEditor::refreshControlReadouts()
         soloPlusButton.setColors (juce::Colour (0xff27272a), juce::Colour (0xff3f3f46), juce::Colour (0xff71717a));
 
     if (solo)
-        soloButton.setColors (juce::Colour (0x99451a03), juce::Colour (0xfff59e0b), ju(0xfffcd34d));7272a), juce::Colour (0xff3f3f46), juce::Colour (0xff71717a));
+        soloButton.setColors (
+            juce::Colour (0x99451a03),
+            juce::Colour (0xfff59e0b),
+            juce::Colour (0xfffcd34d));
+    else
+        soloButton.setColors (
+            juce::Colour (0xff27272a),
+            juce::Colour (0xff3f3f46),
+            juce::Colour (0xff71717a));
 
     for (int i = 0; i < 3; ++i)
     {
