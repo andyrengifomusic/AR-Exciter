@@ -304,14 +304,18 @@ void ARExciterAudioProcessorEditor::refreshControlReadouts()
     inValueLabel.setText ((inVal > 0.05f ? "+" : "") + juce::String (inVal, 1) + " dB", juce::dontSendNotification);
 
     const float mixVal = apvts.getRawParameterValue ("mix")->load (std::memory_order_relaxed);
-    mixValueLabel.setText (juce::String (juce::roundToInt (mixVal)) + "%",const int idx = activeBandId - 1;
+    mixValueLabel.setText (juce::String (juce::roundToInt (mixVal)) + "%", juce::dontSendNotification);
+
+    const int idx = activeBandId - 1;
     const float driveVal = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "drive"))->load (std::memory_order_relaxed);
     const float freqVal  = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "freq"))->load (std::memory_order_relaxed);
     const float qVal     = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "q"))->load (std::memory_order_relaxed);
     const bool enabled   = apvts.getRawParameterValue (ARExciterAudio(idx, "enabled"))->load (std::memory_order_relaxed) >=0.5f;
-    const bool solo      = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "solo"))->load (std::memory_order_relaxed) >= 0.5f;
-    const bool soloPlus  = apvts.getRawParameterValue (ARExciterAudio(idx, "soloPlus"))->load (std::memory_order_relaxed) >= 0.5f;
-    const int routing    = static_cast<int> (std::lround (apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "routing"))->load (driveValueLabel.setText ("+" + juce::String (driveVal, 1) + " dB", juce::dontSendNotification);
+    const bool solo      = apvts.getRawParameterValue (ARExciter(idx, "solo"))->load (std::memory_order_relaxed) >= 0.5f;
+    const bool soloPlus  = apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "soloPlus"))->load (std::memory_order_relaxed) >= 0.5f;
+    const int routing    = static_cast<int> (std::lround (apvts.getRawParameterValue (ARExciterAudioProcessor::bandParamId (idx, "routing"))->load (std::memory_order_relaxed)));
+
+    driveValueLabel.setText ("+" + juce::String (driveVal, 1) + " dB", juce::dontSendNotification);
 
     const juce::String freqStr = (freqVal >= 1000.0f)
                                      ? (juce::String (freqVal / 1000.0f, 1) + "k")
