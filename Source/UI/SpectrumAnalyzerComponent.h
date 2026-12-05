@@ -316,7 +316,9 @@ enum class SpectrumView { In, Out };
     private:
         bool isActive = false;
         juce::Colour activeBg { juce::Colours::transparentBlack };
-        juce::Colour activeFg {};    };
+        juce::Colour activeFg {};
+        juce::Colour activeBorder {};
+    };
 
     class BandChipButton : public juce::Button
     {
@@ -413,16 +415,12 @@ enum class SpectrumView { In, Out };
     {
         inToggleBtn.setActiveStyle (spectrumView == SpectrumView::In,
                                     juce::Colour (0xff082f49),
-  outToggleBtn.setActiveStyle (spectrumView == SpectrumView::Out,
+                                    juce::Colour (0xff7dd3fc),
+                                    juce::Colour (0x990ea5e9));
+        outToggleBtn.setActiveStyle (spectrumView == SpectrumView::Out,
                                      juce::Colour (0xff022c22),
                                      juce::Colour (0xff6ee7b7),
-                                     (0x9910b981)); Cambio 2 — En `ToggleSwitchButton` (líneas 317 a 320)
-
-```cpp
-    private:
-        bool isActive = false;
-        juce::Colour activeBg { juce::Colours::transparentBlack };
-        juce::Colour activeFg {};    };
+                                     juce::Colour (0x9910b981));
     }
 
     void refreshBandSnapshots()
@@ -482,7 +480,8 @@ enum class SpectrumView { In, Out };
             const double binFloat = (freq * static_cast<double> (kFftSize)) / sr;
 
             const int b0 = std::clamp (static_cast<int> (std::floor (binFloat)), 0, numBins - 1);
-            const int b1 =(b0 + 1, 0, numBins - 1); = static_cast<float> (binFloat - std::floor (binFloat));
+            const int b1 = std::clamp (b0 + 1, 0, numBins - 1);
+            const float t = static_cast<float> (binFloat - std::floor (binFloat));
 
             const float mag0 = fftWorkspace[static_cast<size_t> (b0)] / normFactor;
             const float mag1 = fftWorkspace[static_cast<size_t> (b1)] / normFactor;
@@ -702,7 +701,7 @@ enum class SpectrumView { In, Out };
         // Real-time Spectrum Line + Gradient Fill
         if (smoothedSpectrumDb.size() >= 2)
         {
-            constlineColour = (spectrumView == SpectrumView::In) (0xff38bdf8)
+            const juce::Colour lineColour = (spectrumView ==? juce::Colour (0xff38bdf8)
                                                 : juce::Colour (0xff34d399);
 
             juce::Path linePath;
