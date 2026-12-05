@@ -22,9 +22,9 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(JUCE)
 
 if(APPLE)
-    set(AR_PLUGIN_FORMATS VST3 AU Standalone)
+    set(AR_PLUGIN_FORMATS VST3 AU)
 else()
-    set(AR_PLUGIN_FORMATS VST3 Standalone)
+    set(AR_PLUGIN_FORMATS VST3)
 endif()
 
 juce_add_plugin(ARExciter
