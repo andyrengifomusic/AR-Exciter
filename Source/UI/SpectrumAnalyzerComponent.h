@@ -13,7 +13,8 @@ namespace ar_exciter
 class SpectrumAnalyzerComponent : public juce::Component,
                                   private juce::Timer
 {
-static constexpr int kFftOrder = 13; // 2^13 = 8192 samples
+public:
+    static constexpr int kFftOrder = 13; // 2^13 = 8192 samples
     static constexpr int kFftSize  = 1 << kFftOrder;
     static constexpr float kMinDb  = -90.0f;
     static constexpr float kMaxDb  = 0.0f;
@@ -412,11 +413,16 @@ enum class SpectrumView { In, Out };
     {
         inToggleBtn.setActiveStyle (spectrumView == SpectrumView::In,
                                     juce::Colour (0xff082f49),
-                                    juce::Colour (0xff7dd3fc),
-                                    juce::Colour (0x990ea5e9));
-        outToggleBtn.setActiveStyle (spectrumView == SpectrumView::Out,
+  outToggleBtn.setActiveStyle (spectrumView == SpectrumView::Out,
                                      juce::Colour (0xff022c22),
-                               (0xff6ee7b7),10b981));
+                                     juce::Colour (0xff6ee7b7),
+                                     (0x9910b981)); Cambio 2 — En `ToggleSwitchButton` (líneas 317 a 320)
+
+```cpp
+    private:
+        bool isActive = false;
+        juce::Colour activeBg { juce::Colours::transparentBlack };
+        juce::Colour activeFg {};    };
     }
 
     void refreshBandSnapshots()
