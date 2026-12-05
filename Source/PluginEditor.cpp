@@ -175,7 +175,9 @@ ARExciterAudioProcessorEditor::ARExciterAudioProcessorEditor (ARExciterAudioProc
     addAndMakeVisible (freqLabel);
 
     freqSlider.setSliderStyle (juce::Slider::LinearHorizontal);
-    freqSlider.setTextBoxStyle (juce::false, 0, 0);juce::Colour (0xffa1a1aa));::thumbColourId, juce::Colour (0xffe4e4e7));
+    freqSlider.setTextBoxStyle (juce::Slider::NoTextBox, false, 0, 0);
+    freqSlider.setColour (juce::Slider::trackColourId, juce::Colour (0xffa1a1aa));
+    freqSlider.setColour (juce::Slider::thumbColourId, juce::Colour (0xffe4e4e7));
     addAndMakeVisible (freqSlider);
 
     freqValueLabel.setFont (juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 11.5f, juce::Font::bold)));
